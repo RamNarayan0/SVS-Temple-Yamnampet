@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import api from '../lib/api';
-import { formatCurrency, formatTime } from '../lib/utils';
+import { formatCurrency } from '../lib/utils';
+import SevaImage from '../components/media/SevaImage';
 import type { Seva } from '../types';
 
 export default function SevaDetails() {
@@ -22,8 +23,14 @@ export default function SevaDetails() {
       <Link to="/sevas" className="text-temple-maroon text-sm hover:text-temple-gold transition mb-4 inline-block">← Back to Sevas</Link>
       
       <div className="bg-white rounded-2xl shadow-sm border border-temple-gold/10 overflow-hidden">
-        <div className="h-48 sm:h-64 bg-gradient-to-br from-temple-maroon/15 to-temple-gold/15 flex items-center justify-center">
-          <span className="text-8xl opacity-20">🙏</span>
+        <div className="h-56 sm:h-72 overflow-hidden relative bg-stone-900">
+          <SevaImage
+            src={seva.image_url}
+            sevaName={seva.name}
+            slug={seva.slug}
+            aspectRatio="auto"
+            className="w-full h-full"
+          />
         </div>
 
         <div className="p-6 sm:p-8">

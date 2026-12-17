@@ -33,14 +33,12 @@ export interface VideoItem {
 }
 
 const CATEGORIES = [
-  { key: 'ALL', label: 'All Media', labelTe: 'అన్ని' },
+  { key: 'ALL', label: 'All Photos', labelTe: 'అన్ని చిత్రాలు' },
   { key: 'TEMPLE', label: 'Temple & Gopuram', labelTe: 'ఆలయం & గోపురం' },
   { key: 'DEITY', label: 'Deity & Sanctum', labelTe: 'స్వామివారి సన్నిధి' },
   { key: 'DAILY_POOJA', label: 'Daily Pooja', labelTe: 'నిత్య పూజలు' },
   { key: 'ARCHANA', label: 'Archana & Sevas', labelTe: 'అర్చన & సేవలు' },
   { key: 'FESTIVALS', label: 'Festivals & Utsavams', labelTe: 'పండుగలు & ఉత్సవాలు' },
-  { key: 'DECORATIONS', label: 'Decorations', labelTe: 'అలంకరణలు' },
-  { key: 'DEVOTEES', label: 'Devotees', labelTe: 'భక్తులు' },
   { key: 'VIDEOS', label: 'Official Videos', labelTe: 'వీడియోలు' },
 ];
 
@@ -166,7 +164,7 @@ export default function Gallery() {
                   : 'text-stone-700 hover:text-stone-950'
               }`}
             >
-              📷 Photo Archive ({items.length})
+              📷 Photo Archive {!loading && `(${items.length})`}
             </button>
             <button
               onClick={() => {
@@ -179,14 +177,14 @@ export default function Gallery() {
                   : 'text-stone-700 hover:text-stone-950'
               }`}
             >
-              🎥 Temple Videos ({videos.length})
+              🎥 Temple Videos {!loading && `(${videos.length})`}
             </button>
           </div>
         </div>
 
         {/* Category Filters */}
         {activeTab === 'photos' && (
-          <div className="flex items-center gap-2 overflow-x-auto pb-4 pt-2 scrollbar-thin max-w-full justify-start lg:justify-center">
+          <div className="flex flex-wrap items-center justify-center gap-2 pb-4 pt-2 max-w-5xl mx-auto">
             {CATEGORIES.filter(c => c.key !== 'VIDEOS').map(cat => (
               <button
                 key={cat.key}
@@ -226,13 +224,13 @@ export default function Gallery() {
                     }}
                     className="group relative bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer border border-amber-200/70 hover:-translate-y-1"
                   >
-                    <div className="aspect-[4/3] overflow-hidden bg-stone-900">
+                    <div className="aspect-[4/3] w-full overflow-hidden bg-stone-900">
                       <SafeImage
                         src={img.thumbnailUrl || img.imageUrl}
                         fallbackSrc={img.fallbackImageUrl}
                         context="gallery"
                         alt={img.altText || img.caption || 'Sri Ranganatha Swamy Temple Photo'}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        className="w-full h-full group-hover:scale-105 transition-transform duration-500"
                         showPendingBadge={false}
                       />
                     </div>
@@ -469,39 +467,13 @@ interface VideoPlayerModalProps {
 }
 
 function VideoPlayerModal({ video, onClose }: VideoPlayerModalProps) {
-  const [isPlaying, setIsPlaying] = useState(true);
-  const [currentTime, setCurrentTime] = useState(0);
-  const totalDuration = video.duration || 120;
-  const [isMuted, setIsMuted] = useState(false);
-  const [volume, setVolume] = useState(0.85);
-  const [speed, setSpeed] = useState(1);
-  const [isFullscreen, setIsFullscreen] = useState(false);
-  const playerRef = React.useRef<HTMLDivElement>(null);
-
-  // Playback timer ticker
   useEffect(() => {
-    let interval: any = null;
-    if (isPlaying) {
-      interval = setInterval(() => {
-        setCurrentTime((prev) => {
-          if (prev >= totalDuration) {
-            return 0; // loop
-          }
-          return Math.min(totalDuration, prev + 1 * speed);
-        });
-      }, 1000);
-    }
-    return () => clearInterval(interval);
-  }, [isPlaying, totalDuration, speed]);
-
-  const toggleFullscreen = () => {
-    if (!playerRef.current) return;
-    if (!document.fullscreenElement) {
-      playerRef.current.requestFullscreen().then(() => setIsFullscreen(true)).catch(() => {});
-    } else {
-      document.exitFullscreen().then(() => setIsFullscreen(false)).catch(() => {});
-    }
-  };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
 
   const formatVideoTime = (seconds: number) => {
     const mins = Math.floor(seconds / 60);
@@ -509,236 +481,106 @@ function VideoPlayerModal({ video, onClose }: VideoPlayerModalProps) {
     return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
   };
 
-  const handleSeek = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const clickX = e.clientX - rect.left;
-    const pct = Math.max(0, Math.min(1, clickX / rect.width));
-    setCurrentTime(Math.floor(pct * totalDuration));
+  const extractYoutubeEmbed = (url: string) => {
+    const match = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/i);
+    return match ? `https://www.youtube-nocookie.com/embed/${match[1]}?autoplay=1` : null;
   };
 
-  const extractInstagramEmbed = (url: string) => {
-    if (!url) return null;
-    const reelMatch = url.match(/instagram\.com\/(?:[^\/]+\/)?reel\/([A-Za-z0-9_-]+)/i);
-    if (reelMatch && reelMatch[1]) {
-      return `https://www.instagram.com/reel/${reelMatch[1]}/embed/`;
-    }
-    const postMatch = url.match(/instagram\.com\/(?:[^\/]+\/)?p\/([A-Za-z0-9_-]+)/i);
-    if (postMatch && postMatch[1]) {
-      return `https://www.instagram.com/p/${postMatch[1]}/embed/`;
-    }
-    return null;
-  };
-
-  const instagramEmbedUrl = extractInstagramEmbed(video.videoUrl) || extractInstagramEmbed(video.sourceUrl || '');
-  const [playerMode, setPlayerMode] = useState<'reel' | 'video'>(instagramEmbedUrl ? 'reel' : 'video');
+  const youtubeEmbed = extractYoutubeEmbed(video.videoUrl || '');
+  const isNativeVideo = video.videoUrl?.endsWith('.mp4') || video.videoUrl?.endsWith('.webm');
+  const officialUrl = video.sourceUrl || video.videoUrl || 'https://www.instagram.com/sriranganadhaswamytemple/';
 
   return (
     <div
       className="fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 animate-in fade-in duration-200 overflow-y-auto"
       role="dialog"
       aria-modal="true"
-      aria-label="Direct Video Player"
+      aria-label="Official Temple Video Viewer"
     >
-      <div
-        ref={playerRef}
-        className="bg-stone-900 rounded-3xl max-w-2xl w-full overflow-hidden border border-amber-500/40 shadow-2xl text-white flex flex-col justify-between my-auto"
-      >
+      <div className="bg-stone-900 rounded-3xl max-w-2xl w-full overflow-hidden border border-amber-500/40 shadow-2xl text-white flex flex-col justify-between my-auto">
         {/* Header */}
         <div className="flex items-center justify-between p-4 bg-gradient-to-r from-amber-950/90 via-stone-900 to-amber-950/90 border-b border-amber-500/20">
-          <div className="flex items-center gap-3">
-            <span className="w-3 h-3 rounded-full bg-red-600 animate-pulse" />
-            <div>
-              <h3 className="text-sm sm:text-base font-serif font-bold text-amber-200 line-clamp-1">
+          <div className="flex items-center gap-3 min-w-0">
+            <BrassDeepam className="w-5 h-5 text-amber-400 shrink-0" />
+            <div className="min-w-0">
+              <h3 className="text-sm sm:text-base font-serif font-bold text-amber-200 truncate">
                 {video.title}
               </h3>
               {video.titleTe && (
-                <p className="text-xs text-amber-300/80 font-telugu line-clamp-1">{video.titleTe}</p>
+                <p className="text-xs text-amber-300/80 font-telugu truncate">{video.titleTe}</p>
               )}
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
-            {instagramEmbedUrl && (
-              <div className="flex items-center bg-black/40 rounded-xl p-0.5 border border-white/10 text-xs">
-                <button
-                  onClick={() => setPlayerMode('reel')}
-                  className={`px-2.5 py-1 rounded-lg transition font-medium ${
-                    playerMode === 'reel' ? 'bg-amber-500 text-stone-950 font-bold' : 'text-stone-300 hover:text-white'
-                  }`}
-                >
-                  🎬 In-Site Reel
-                </button>
-                <button
-                  onClick={() => setPlayerMode('video')}
-                  className={`px-2.5 py-1 rounded-lg transition font-medium ${
-                    playerMode === 'video' ? 'bg-amber-500 text-stone-950 font-bold' : 'text-stone-300 hover:text-white'
-                  }`}
-                >
-                  🎥 Stream
-                </button>
-              </div>
-            )}
-            <button
-              onClick={onClose}
-              className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center font-bold text-sm transition"
-              title="Close (Esc)"
-            >
-              ✕
-            </button>
-          </div>
+          <button
+            onClick={onClose}
+            className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center font-bold text-sm transition shrink-0 ml-2"
+            title="Close (Esc)"
+          >
+            ✕
+          </button>
         </div>
 
-        {/* Video Canvas / Reel Embed Display */}
-        <div className="relative w-full bg-black flex items-center justify-center overflow-hidden min-h-[380px] sm:min-h-[520px]">
-          {playerMode === 'reel' && instagramEmbedUrl ? (
-            <div className="w-full h-full flex items-center justify-center p-2 bg-stone-950">
-              <iframe
-                src={instagramEmbedUrl}
-                className="w-full max-w-md h-[480px] sm:h-[560px] border-0 rounded-2xl bg-black"
-                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-                allowFullScreen={true}
-                scrolling="no"
-                title={video.title}
-              />
-            </div>
-          ) : video.videoUrl.endsWith('.mp4') || video.videoUrl.endsWith('.webm') ? (
+        {/* Video / Official Reel Preview */}
+        <div className="relative w-full bg-black flex items-center justify-center overflow-hidden">
+          {youtubeEmbed ? (
+            <iframe
+              src={youtubeEmbed}
+              className="w-full aspect-video border-0"
+              allow="autoplay; encrypted-media; picture-in-picture"
+              allowFullScreen
+              title={video.title}
+            />
+          ) : isNativeVideo ? (
             <video
               src={video.videoUrl}
               autoPlay
               playsInline
               controls
-              muted={isMuted}
               className="w-full max-h-[520px] object-contain"
             />
           ) : (
-            <div className="relative w-full h-[380px] sm:h-[480px] flex items-center justify-center bg-gradient-to-b from-amber-950/40 via-stone-950 to-amber-950/60 overflow-hidden">
-              {/* Sacred Visualizer Background */}
-              <div className="absolute inset-0 flex items-center justify-center opacity-85">
-                <SafeImage
-                  src={video.thumbnailUrl || video.videoUrl}
-                  context="festival"
-                  alt={video.title}
-                  className="w-full h-full object-cover filter brightness-90"
-                  showPendingBadge={false}
-                />
-              </div>
-
-              {/* Dynamic Video Playback Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/60 flex flex-col items-center justify-center p-6 text-center">
-                {isPlaying ? (
-                  <div className="space-y-3">
-                    <div className="w-16 h-16 rounded-full bg-amber-500/20 border-2 border-amber-400/80 flex items-center justify-center mx-auto shadow-2xl backdrop-blur-sm animate-pulse">
-                      <BrassDeepam className="w-8 h-8 text-amber-400" />
-                    </div>
-                    <span className="inline-block px-3 py-1 rounded-full bg-amber-500/30 text-amber-200 border border-amber-400/40 text-xs font-semibold">
-                      ▶ Sacred Ritual Live Stream Playback
-                    </span>
-                    <p className="text-xs text-stone-300 max-w-md mx-auto line-clamp-2">
-                      {video.caption}
-                    </p>
-                  </div>
-                ) : (
-                  <button
-                    onClick={() => setIsPlaying(true)}
-                    className="w-16 h-16 rounded-full bg-amber-500 hover:bg-amber-400 text-stone-950 flex items-center justify-center text-2xl font-bold shadow-2xl transition hover:scale-110"
-                  >
-                    ▶
-                  </button>
-                )}
+            <div className="relative w-full aspect-video flex items-center justify-center overflow-hidden bg-stone-950">
+              <SafeImage
+                src={video.thumbnailUrl}
+                context="festival"
+                alt={video.title}
+                className="w-full h-full"
+                showPendingBadge={false}
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/30 flex flex-col items-center justify-center p-6 text-center">
+                <span className="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-200 text-xs font-semibold mb-3">
+                  📸 Official Temple Instagram Reel {video.duration ? `• ${formatVideoTime(video.duration)}` : ''}
+                </span>
+                <p className="text-xs sm:text-sm text-stone-200 max-w-md mb-5 leading-relaxed">
+                  {video.caption || 'Watch this official temple darshanam and festival reel on Instagram.'}
+                </p>
+                <a
+                  href={officialUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-6 py-3 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-stone-950 font-bold text-sm shadow-xl transition flex items-center gap-2"
+                >
+                  <span>▶ Watch Official Reel on Instagram</span>
+                  <span>↗</span>
+                </a>
               </div>
             </div>
           )}
         </div>
 
-        {/* Custom On-Page Control Bar */}
-        <div className="p-4 bg-stone-950 border-t border-white/10 space-y-3">
-          {/* Progress Bar / Scrubber */}
-          <div
-            onClick={handleSeek}
-            className="relative w-full h-2 bg-stone-800 rounded-full overflow-hidden cursor-pointer group"
+        {/* Footer Attribution */}
+        <div className="p-4 bg-stone-950 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs text-stone-400">
+          <span>✦ Official Sri Ranganatha Swamy Temple Archive</span>
+          <a
+            href={officialUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-amber-400 hover:underline flex items-center gap-1 font-medium"
           >
-            <div
-              className="h-full bg-gradient-to-r from-amber-500 to-amber-300 rounded-full transition-all duration-200"
-              style={{ width: `${(currentTime / totalDuration) * 100}%` }}
-            />
-          </div>
-
-          {/* Controls & Metrics */}
-          <div className="flex flex-wrap items-center justify-between gap-3 text-xs">
-            {/* Left Controls */}
-            <div className="flex items-center gap-3">
-              <button
-                onClick={() => setIsPlaying(!isPlaying)}
-                className="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold flex items-center gap-1.5 transition shadow"
-              >
-                <span>{isPlaying ? '⏸ Pause' : '▶ Play'}</span>
-              </button>
-
-              <button
-                onClick={() => setIsMuted(!isMuted)}
-                className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-stone-300 hover:text-white transition"
-                title={isMuted ? 'Unmute' : 'Mute'}
-              >
-                {isMuted ? '🔇' : '🔊'}
-              </button>
-
-              <input
-                type="range"
-                min="0"
-                max="1"
-                step="0.05"
-                value={isMuted ? 0 : volume}
-                onChange={(e) => {
-                  setVolume(parseFloat(e.target.value));
-                  setIsMuted(false);
-                }}
-                className="w-16 h-1 bg-stone-700 rounded appearance-none accent-amber-400 cursor-pointer hidden sm:block"
-                title={`Volume: ${Math.round(volume * 100)}%`}
-              />
-
-              <span className="font-mono text-stone-400">
-                {formatVideoTime(currentTime)} / {formatVideoTime(totalDuration)}
-              </span>
-            </div>
-
-            {/* Right Controls & Speed */}
-            <div className="flex items-center gap-3">
-              <select
-                value={speed}
-                onChange={(e) => setSpeed(parseFloat(e.target.value))}
-                className="bg-stone-800 border border-stone-700 text-amber-200 text-xs rounded-lg px-2 py-1 outline-none"
-              >
-                <option value="0.75">0.75x</option>
-                <option value="1">1.0x</option>
-                <option value="1.25">1.25x</option>
-                <option value="1.5">1.5x</option>
-              </select>
-
-              <button
-                onClick={toggleFullscreen}
-                className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-stone-300 hover:text-white transition text-xs font-semibold"
-                title="Toggle Fullscreen"
-              >
-                {isFullscreen ? '⛶ Exit' : '⛶ Fullscreen'}
-              </button>
-            </div>
-          </div>
-
-          {/* Footer Info & Verification Credit */}
-          <div className="pt-2 border-t border-white/5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-stone-400">
-            <span>
-              ✦ Official Sri Ranganatha Swamy Temple Video Stream
-            </span>
-            <a
-              href={video.sourceUrl || 'https://www.instagram.com/sriranganadhaswamytemple/'}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-amber-400 hover:underline flex items-center gap-1"
-            >
-              <span>Source: @sriranganadhaswamytemple</span>
-              <span>↗</span>
-            </a>
-          </div>
+            <span>Open on @sriranganadhaswamytemple</span>
+            <span>↗</span>
+          </a>
         </div>
       </div>
     </div>

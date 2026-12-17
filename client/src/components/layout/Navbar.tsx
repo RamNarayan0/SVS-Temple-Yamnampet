@@ -22,14 +22,14 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 bg-temple-maroon text-white shadow-lg">
       {/* Top bar */}
       <div className="bg-temple-maroon/90 border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-4 py-2 flex items-center justify-between text-xs sm:text-sm">
-          <div className="flex items-center gap-3">
-            <span className="text-temple-gold font-medium tracking-wider">ॐ శ్రీ రంగనాథాయ నమః</span>
+        <div className="max-w-7xl mx-auto px-4 py-2 flex items-center justify-between gap-2 text-xs sm:text-sm">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+            <span className="hidden md:inline text-temple-gold font-medium tracking-wider whitespace-nowrap">ॐ శ్రీ రంగనాథాయ నమః</span>
             <a
               href="https://www.instagram.com/sriranganadhaswamytemple/"
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1 text-xs text-amber-200/90 hover:text-white transition"
+              className="hidden lg:inline-flex items-center gap-1 text-xs text-amber-200/90 hover:text-white transition whitespace-nowrap"
               title="Official Instagram Page"
             >
               <span>📸</span>
@@ -37,7 +37,7 @@ export default function Navbar() {
             </a>
             <button
               onClick={handleToggleAudio}
-              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border transition cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border transition cursor-pointer whitespace-nowrap shrink-0 ${
                 isAudioPlaying
                   ? 'bg-amber-400 text-stone-950 border-amber-300 font-bold animate-pulse shadow-sm'
                   : 'bg-amber-400/20 text-amber-200 hover:bg-amber-400/30 border-amber-400/40'
@@ -45,10 +45,10 @@ export default function Navbar() {
               title={isAudioPlaying ? 'Pause Om Namo Venkatesaya' : 'Play Om Namo Venkatesaya Chanting'}
             >
               <span>{isAudioPlaying ? '⏸' : '🔔'}</span>
-              <span>{isAudioPlaying ? 'Om Namo Venkatesaya' : 'Om Namo Venkatesaya'}</span>
+              <span>Om Namo Venkatesaya</span>
             </button>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 shrink-0 whitespace-nowrap">
             {user ? (
               <div className="flex items-center gap-3">
                 <Link to="/account" className="hidden sm:inline text-white/90 hover:text-temple-gold transition font-medium">

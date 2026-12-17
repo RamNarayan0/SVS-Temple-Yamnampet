@@ -30,8 +30,8 @@ router.get('/images', async (req: Request, res: Response) => {
     if (category) {
       if (category === 'ARCHANA') {
         query.category = { $in: ['ARCHANA', 'SEVAS'] };
-      } else if (category === 'DEITY') {
-        query.category = { $in: ['DEITY', 'TEMPLE'] };
+      } else if (category === 'TEMPLE') {
+        query.category = { $in: ['TEMPLE', 'DEITY'] };
       } else {
         query.category = category as ImageCategory;
       }
@@ -92,23 +92,42 @@ router.get('/videos', async (req: Request, res: Response) => {
       .sort({ displayOrder: 1, createdAt: -1 })
       .lean();
 
-    const formatted = videos.map((v: any) => ({
-      id: v._id.toString(),
-      _id: v._id.toString(),
-      title: v.title,
-      titleTe: v.titleTe,
-      caption: v.caption,
-      captionTe: v.captionTe,
-      videoUrl: v.videoUrl,
-      thumbnailUrl: v.thumbnailUrl,
-      sourceUrl: v.sourceUrl || 'https://www.instagram.com/sriranganadhaswamytemple/',
-      category: v.category,
-      sourceType: v.sourceType,
-      duration: v.duration,
-      isApproved: v.isApproved,
-      isFeatured: v.isFeatured,
-      createdAt: v.createdAt,
-    }));
+    const videoPhotoFallbacks = [
+      '/media/photos/insta_photo_8.png',
+      '/media/photos/insta_photo_9.png',
+      '/media/photos/insta_photo_10.png',
+      '/media/photos/insta_photo_2.png',
+      '/media/photos/insta_photo_11.png',
+      '/media/photos/insta_photo_6.png',
+      '/media/photos/insta_photo_12.png',
+      '/media/photos/insta_photo_1.png',
+    ];
+
+    const formatted = videos.map((v: any, idx: number) => {
+      const rawThumb = v.thumbnailUrl || '';
+      const resolvedThumb =
+        !rawThumb || rawThumb.endsWith('.svg')
+          ? videoPhotoFallbacks[idx % videoPhotoFallbacks.length]
+          : rawThumb;
+
+      return {
+        id: v._id.toString(),
+        _id: v._id.toString(),
+        title: v.title,
+        titleTe: v.titleTe,
+        caption: v.caption,
+        captionTe: v.captionTe,
+        videoUrl: v.videoUrl,
+        thumbnailUrl: resolvedThumb,
+        sourceUrl: v.sourceUrl || 'https://www.instagram.com/sriranganadhaswamytemple/',
+        category: v.category,
+        sourceType: v.sourceType,
+        duration: v.duration,
+        isApproved: v.isApproved,
+        isFeatured: v.isFeatured,
+        createdAt: v.createdAt,
+      };
+    });
 
     sendSuccess(res, formatted);
   } catch (error: any) {

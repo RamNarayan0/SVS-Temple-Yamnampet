@@ -33,7 +33,7 @@ export default function Home() {
     <div className="bg-stone-50 text-stone-900 selection:bg-amber-200 selection:text-temple-maroon">
       {/* ===== HERO SECTION ===== */}
       <TempleHeroImage className="min-h-[580px] sm:min-h-[640px] flex items-center justify-center">
-        <div className="relative max-w-5xl mx-auto px-4 py-20 sm:py-28 text-center text-white">
+        <div className="relative max-w-5xl mx-auto px-4 pt-16 pb-24 sm:py-28 text-center text-white">
           {/* Devotional Crest */}
           <div className="inline-flex items-center justify-center gap-3 px-5 py-1.5 rounded-full bg-black/40 border border-amber-400/40 backdrop-blur-md mb-6 shadow-xl">
             <BrassDeepam className="w-4 h-4 text-amber-400 animate-pulse" />

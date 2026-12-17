@@ -193,11 +193,11 @@ export default function Auth() {
 
           {/* Devotional Divider */}
           <div className="relative flex items-center justify-center my-6">
-            <div className="border-t border-amber-500/30 w-full" />
-            <span className="bg-[#1f0707] px-3 text-[11px] font-semibold text-amber-400 uppercase tracking-widest flex items-center gap-1.5">
+            <div className="border-t border-amber-500/30 flex-1" />
+            <span className="bg-[#1f0707] px-3 text-[11px] font-semibold text-amber-400 uppercase tracking-widest flex items-center gap-1.5 whitespace-nowrap shrink-0">
               <span>✦</span> Or with Email <span>✦</span>
             </span>
-            <div className="border-t border-amber-500/30 w-full" />
+            <div className="border-t border-amber-500/30 flex-1" />
           </div>
 
           {/* Mode Switcher */}

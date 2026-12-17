@@ -76,14 +76,14 @@ export default function SafeImage({
   }[aspectRatio];
 
   return (
-    <div className={`relative overflow-hidden bg-stone-900 ${aspectClasses} ${className}`}>
+    <div className={`relative w-full overflow-hidden bg-stone-900 ${aspectClasses} ${className}`}>
       <img
         src={currentSrc}
         alt={alt}
         loading={restProps.loading || 'lazy'}
         onLoad={() => setLoaded(true)}
         onError={handleError}
-        className={`w-full h-full object-cover transition-opacity duration-300 ${
+        className={`block w-full h-full object-cover transition-opacity duration-300 ${
           loaded ? 'opacity-100' : 'opacity-85'
         }`}
         {...restProps}
