@@ -545,7 +545,7 @@ function VideoPlayerModal({ video, onClose }: VideoPlayerModalProps) {
                 src={video.thumbnailUrl}
                 context="festival"
                 alt={video.title}
-                className="w-full h-full"
+                className="absolute inset-0 w-full h-full"
                 showPendingBadge={false}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/30 flex flex-col items-center justify-center p-6 text-center">

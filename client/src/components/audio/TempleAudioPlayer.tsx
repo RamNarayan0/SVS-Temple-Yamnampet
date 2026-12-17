@@ -45,8 +45,8 @@ export default function TempleAudioPlayer() {
         className="hidden"
       />
 
-      {/* Floating Devotional Audio Dock */}
-      <div className="flex items-center gap-2.5 bg-gradient-to-r from-amber-950 via-stone-900 to-amber-950 text-amber-100 px-3.5 py-1.5 rounded-full shadow-xl border border-amber-500/50 backdrop-blur-md">
+      {/* Floating Devotional Audio Dock (hidden on narrow mobile where top Navbar + Hero already have audio controls) */}
+      <div className="hidden sm:flex items-center gap-2.5 bg-gradient-to-r from-amber-950 via-stone-900 to-amber-950 text-amber-100 px-3.5 py-1.5 rounded-full shadow-xl border border-amber-500/50 backdrop-blur-md">
         <button
           type="button"
           onClick={handleTogglePlay}

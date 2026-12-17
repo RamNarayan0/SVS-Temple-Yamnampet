@@ -52,6 +52,15 @@ export default function Auth() {
       setGoogleLoading(false);
       setGoogleStatusText('');
     },
+    onNonOAuthError: (nonOAuthErr: any) => {
+      if (nonOAuthErr?.type === 'popup_failed_to_open') {
+        setError('Google popup was blocked by your browser. Please allow popups and try again.');
+      } else {
+        setError('Google sign-in window was closed before completing sign-in.');
+      }
+      setGoogleLoading(false);
+      setGoogleStatusText('');
+    },
     flow: 'implicit',
   });
 
@@ -62,6 +71,10 @@ export default function Auth() {
     setGoogleStatusText('Opening Google Account Chooser...');
     try {
       triggerGoogleOAuth();
+      setTimeout(() => {
+        setGoogleLoading(false);
+        setGoogleStatusText('');
+      }, 15000);
     } catch (e: any) {
       setError(e.message || 'Failed to initiate Google authentication');
       setGoogleLoading(false);
