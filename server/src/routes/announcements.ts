@@ -1,6 +1,6 @@
 import { Router, Request, Response } from 'express';
-import Announcement from '../models/Announcement';
-import { sendSuccess, sendError, sendPaginated } from '../utils/response';
+import Announcement from '../models/Announcement.js';
+import { sendSuccess, sendError, sendPaginated } from '../utils/response.js';
 
 const router = Router();
 

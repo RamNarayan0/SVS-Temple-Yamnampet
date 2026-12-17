@@ -1,9 +1,9 @@
 import { Router, Request, Response } from 'express';
-import GalleryImage, { ImageCategory, MediaContext, ImageSourceType, LicenseStatus } from '../models/GalleryImage';
-import AudioTrack, { AudioSourceType, AudioLicenseStatus } from '../models/AudioTrack';
-import MediaLog from '../models/MediaLog';
-import { authenticate, requireRole } from '../middleware/auth';
-import { sendSuccess, sendError, sendPaginated } from '../utils/response';
+import GalleryImage, { ImageCategory, MediaContext, ImageSourceType, LicenseStatus } from '../models/GalleryImage.js';
+import AudioTrack, { AudioSourceType, AudioLicenseStatus } from '../models/AudioTrack.js';
+import MediaLog from '../models/MediaLog.js';
+import { authenticate, requireRole } from '../middleware/auth.js';
+import { sendSuccess, sendError, sendPaginated } from '../utils/response.js';
 
 const router = Router();
 
@@ -11,7 +11,7 @@ const router = Router();
 // PUBLIC ENDPOINTS (Strict: Only Approved)
 // ==========================================
 
-import GalleryVideo from '../models/GalleryVideo';
+import GalleryVideo from '../models/GalleryVideo.js';
 
 // GET /api/media/images - Public approved images
 router.get('/images', async (req: Request, res: Response) => {

@@ -1,8 +1,8 @@
 import { Router, Request, Response } from 'express';
 import mongoose from 'express';
-import Seva from '../models/Seva';
-import SevaSlot from '../models/SevaSlot';
-import { sendSuccess, sendError, sendPaginated } from '../utils/response';
+import Seva from '../models/Seva.js';
+import SevaSlot from '../models/SevaSlot.js';
+import { sendSuccess, sendError, sendPaginated } from '../utils/response.js';
 
 const router = Router();
 

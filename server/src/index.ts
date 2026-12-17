@@ -6,38 +6,38 @@ import compression from 'compression';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { config } from './config/env';
-import connectDB from './config/database';
-import { errorHandler, notFoundHandler } from './middleware/errorHandler';
-import { generalLimiter } from './middleware/rateLimiter';
-import { expireHolds } from './services/booking.service';
+import { config } from './config/env.js';
+import connectDB from './config/database.js';
+import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
+import { generalLimiter } from './middleware/rateLimiter.js';
+import { expireHolds } from './services/booking.service.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 // Routes
-import authRoutes from './routes/auth';
-import sevasRoutes from './routes/sevas';
-import bookingsRoutes from './routes/bookings';
-import scheduleRoutes from './routes/schedule';
-import festivalsRoutes from './routes/festivals';
-import announcementsRoutes from './routes/announcements';
-import donationsRoutes from './routes/donations';
-import galleryRoutes from './routes/gallery';
-import faqsRoutes from './routes/faqs';
-import contactRoutes from './routes/contact';
-import adminRoutes from './routes/admin';
-import paymentsRoutes from './routes/payments';
-import meRoutes from './routes/me';
-import mediaRoutes from './routes/media';
-import healthRoutes from './routes/health';
+import authRoutes from './routes/auth.js';
+import sevasRoutes from './routes/sevas.js';
+import bookingsRoutes from './routes/bookings.js';
+import scheduleRoutes from './routes/schedule.js';
+import festivalsRoutes from './routes/festivals.js';
+import announcementsRoutes from './routes/announcements.js';
+import donationsRoutes from './routes/donations.js';
+import galleryRoutes from './routes/gallery.js';
+import faqsRoutes from './routes/faqs.js';
+import contactRoutes from './routes/contact.js';
+import adminRoutes from './routes/admin.js';
+import paymentsRoutes from './routes/payments.js';
+import meRoutes from './routes/me.js';
+import mediaRoutes from './routes/media.js';
+import healthRoutes from './routes/health.js';
 
 async function startServer() {
   // Initialize MongoDB connection
   await connectDB();
 
   // Seed if empty
-  const { seedDatabase } = await import('./seed');
+  const { seedDatabase } = await import('./seed.js');
   await seedDatabase();
 
   const app = express();

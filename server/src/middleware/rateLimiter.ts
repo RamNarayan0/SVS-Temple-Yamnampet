@@ -1,5 +1,5 @@
 import rateLimit from 'express-rate-limit';
-import { config } from '../config/env';
+import { config } from '../config/env.js';
 
 export const generalLimiter = rateLimit({
   windowMs: config.rateLimit.windowMs,

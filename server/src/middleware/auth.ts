@@ -1,7 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
-import { config } from '../config/env';
-import { JwtPayload, UserRole } from '../types';
+import { config } from '../config/env.js';
+import { JwtPayload, UserRole } from '../types/index.js';
 
 // Extend Express Request
 declare global {

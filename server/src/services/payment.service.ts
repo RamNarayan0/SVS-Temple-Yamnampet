@@ -1,11 +1,11 @@
 import crypto from 'crypto';
 import Razorpay from 'razorpay';
-import { config } from '../config/env';
-import Payment from '../models/Payment';
-import Booking from '../models/Booking';
-import Donation from '../models/Donation';
-import SevaSlot from '../models/SevaSlot';
-import { generateQrCode } from '../utils/qr';
+import { config } from '../config/env.js';
+import Payment from '../models/Payment.js';
+import Booking from '../models/Booking.js';
+import Donation from '../models/Donation.js';
+import SevaSlot from '../models/SevaSlot.js';
+import { generateQrCode } from '../utils/qr.js';
 
 let razorpayClient: Razorpay | null = null;
 

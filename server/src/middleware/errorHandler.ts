@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from 'express';
-import { config } from '../config/env';
+import { config } from '../config/env.js';
 
 export function errorHandler(err: Error, _req: Request, res: Response, _next: NextFunction): void {
   console.error('Error:', err.message);

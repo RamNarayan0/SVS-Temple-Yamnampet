@@ -1,12 +1,12 @@
 import { Router, Request, Response } from 'express';
-import { authenticate } from '../middleware/auth';
-import { sendSuccess, sendError, sendPaginated } from '../utils/response';
-import Booking from '../models/Booking';
-import Payment from '../models/Payment';
-import Donation from '../models/Donation';
-import Notification from '../models/Notification';
-import { cancelBooking } from '../services/booking.service';
-import { generateQrCode } from '../utils/qr';
+import { authenticate } from '../middleware/auth.js';
+import { sendSuccess, sendError, sendPaginated } from '../utils/response.js';
+import Booking from '../models/Booking.js';
+import Payment from '../models/Payment.js';
+import Donation from '../models/Donation.js';
+import Notification from '../models/Notification.js';
+import { cancelBooking } from '../services/booking.service.js';
+import { generateQrCode } from '../utils/qr.js';
 
 const router = Router();
 

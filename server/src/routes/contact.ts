@@ -1,7 +1,7 @@
 import { Router, Request, Response } from 'express';
-import ContactMessage from '../models/ContactMessage';
-import { contactLimiter } from '../middleware/rateLimiter';
-import { sendSuccess, sendError } from '../utils/response';
+import ContactMessage from '../models/ContactMessage.js';
+import { contactLimiter } from '../middleware/rateLimiter.js';
+import { sendSuccess, sendError } from '../utils/response.js';
 
 const router = Router();
 

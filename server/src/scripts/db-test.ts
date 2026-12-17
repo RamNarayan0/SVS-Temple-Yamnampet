@@ -1,14 +1,14 @@
 import mongoose from 'mongoose';
 import dns from 'dns';
-import { config } from '../config/env';
-import User from '../models/User';
-import Seva from '../models/Seva';
-import Booking from '../models/Booking';
-import Schedule from '../models/Schedule';
-import Festival from '../models/Festival';
-import Announcement from '../models/Announcement';
-import Donation from '../models/Donation';
-import { UserRole } from '../types';
+import { config } from '../config/env.js';
+import User from '../models/User.js';
+import Seva from '../models/Seva.js';
+import Booking from '../models/Booking.js';
+import Schedule from '../models/Schedule.js';
+import Festival from '../models/Festival.js';
+import Announcement from '../models/Announcement.js';
+import Donation from '../models/Donation.js';
+import { UserRole } from '../types/index.js';
 
 try {
   dns.setServers(['8.8.8.8', '1.1.1.1', '8.8.4.4']);
@@ -73,7 +73,7 @@ async function runComprehensiveDbTest() {
 
     if (sevaCount === 0) {
       console.log('   🌱 Seeding initial temple data...');
-      const { seedDatabase } = await import('../seed');
+      const { seedDatabase } = await import('../seed.js');
       await seedDatabase();
       console.log('   ✅ Initial temple data seeded successfully.\n');
     }

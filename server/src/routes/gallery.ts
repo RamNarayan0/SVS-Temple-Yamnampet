@@ -1,7 +1,7 @@
 import { Router, Request, Response } from 'express';
-import GalleryAlbum from '../models/GalleryAlbum';
-import GalleryImage from '../models/GalleryImage';
-import { sendSuccess, sendError, sendPaginated } from '../utils/response';
+import GalleryAlbum from '../models/GalleryAlbum.js';
+import GalleryImage from '../models/GalleryImage.js';
+import { sendSuccess, sendError, sendPaginated } from '../utils/response.js';
 
 const router = Router();
 

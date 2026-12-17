@@ -1,6 +1,6 @@
 import mongoose from 'mongoose';
-import { config } from '../config/env';
-import { seedDatabase } from '../seed';
+import { config } from '../config/env.js';
+import { seedDatabase } from '../seed.js';
 
 async function run() {
   console.log('Connecting to MongoDB...');

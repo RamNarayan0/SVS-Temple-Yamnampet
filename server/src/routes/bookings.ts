@@ -1,10 +1,10 @@
 import { Router, Request, Response } from 'express';
-import { authenticate, optionalAuth } from '../middleware/auth';
-import { bookingLimiter } from '../middleware/rateLimiter';
-import { sendSuccess, sendError } from '../utils/response';
-import { createBooking, cancelBooking } from '../services/booking.service';
-import Booking from '../models/Booking';
-import { generateQrCode } from '../utils/qr';
+import { authenticate, optionalAuth } from '../middleware/auth.js';
+import { bookingLimiter } from '../middleware/rateLimiter.js';
+import { sendSuccess, sendError } from '../utils/response.js';
+import { createBooking, cancelBooking } from '../services/booking.service.js';
+import Booking from '../models/Booking.js';
+import { generateQrCode } from '../utils/qr.js';
 
 const router = Router();
 

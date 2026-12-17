@@ -1,7 +1,7 @@
 import { Router, Request, Response } from 'express';
-import { authenticate, optionalAuth, requireAdmin } from '../middleware/auth';
-import { sendSuccess, sendError } from '../utils/response';
-import Payment from '../models/Payment';
+import { authenticate, optionalAuth, requireAdmin } from '../middleware/auth.js';
+import { sendSuccess, sendError } from '../utils/response.js';
+import Payment from '../models/Payment.js';
 import {
   createBookingPaymentOrder,
   createDonationPaymentOrder,
@@ -9,7 +9,7 @@ import {
   verifyDonationPaymentSignature,
   processRazorpayWebhook,
   processRefund,
-} from '../services/payment.service';
+} from '../services/payment.service.js';
 
 const router = Router();
 

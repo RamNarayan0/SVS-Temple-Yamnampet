@@ -1,7 +1,7 @@
 import { Router, Request, Response } from 'express';
 import mongoose from 'mongoose';
-import { isDbConnected } from '../config/database';
-import { sendSuccess } from '../utils/response';
+import { isDbConnected } from '../config/database.js';
+import { sendSuccess } from '../utils/response.js';
 
 const router = Router();
 

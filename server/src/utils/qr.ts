@@ -1,5 +1,5 @@
 import QRCode from 'qrcode';
-import { config } from '../config/env';
+import { config } from '../config/env.js';
 
 /**
  * Generate a QR code data URL for a booking verification token

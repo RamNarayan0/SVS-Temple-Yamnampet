@@ -1,9 +1,9 @@
 import { Router, Request, Response } from 'express';
-import { optionalAuth } from '../middleware/auth';
-import DonationCategory from '../models/DonationCategory';
-import Donation from '../models/Donation';
-import Payment from '../models/Payment';
-import { sendSuccess, sendError } from '../utils/response';
+import { optionalAuth } from '../middleware/auth.js';
+import DonationCategory from '../models/DonationCategory.js';
+import Donation from '../models/Donation.js';
+import Payment from '../models/Payment.js';
+import { sendSuccess, sendError } from '../utils/response.js';
 
 const router = Router();
 

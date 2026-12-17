@@ -1,6 +1,6 @@
 import { Router, Request, Response } from 'express';
-import FAQ from '../models/FAQ';
-import { sendSuccess, sendError } from '../utils/response';
+import FAQ from '../models/FAQ.js';
+import { sendSuccess, sendError } from '../utils/response.js';
 
 const router = Router();
 

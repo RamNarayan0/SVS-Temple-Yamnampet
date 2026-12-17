@@ -2,12 +2,12 @@ import { Router, Request, Response } from 'express';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { OAuth2Client } from 'google-auth-library';
-import { config } from '../config/env';
-import User from '../models/User';
-import { authenticate } from '../middleware/auth';
-import { authLimiter } from '../middleware/rateLimiter';
-import { sendSuccess, sendError } from '../utils/response';
-import { UserRole } from '../types';
+import { config } from '../config/env.js';
+import User from '../models/User.js';
+import { authenticate } from '../middleware/auth.js';
+import { authLimiter } from '../middleware/rateLimiter.js';
+import { sendSuccess, sendError } from '../utils/response.js';
+import { UserRole } from '../types/index.js';
 
 const router = Router();
 const googleOAuthClient = new OAuth2Client(config.google.clientId || undefined);

@@ -1,11 +1,11 @@
 import mongoose from 'mongoose';
-import { config } from '../config/env';
-import SevaSlot from '../models/SevaSlot';
-import Booking from '../models/Booking';
-import Seva from '../models/Seva';
-import { generateBookingId, generateQrToken } from '../utils/booking-id';
-import { generateQrCode } from '../utils/qr';
-import { createBookingPaymentOrder } from './payment.service';
+import { config } from '../config/env.js';
+import SevaSlot from '../models/SevaSlot.js';
+import Booking from '../models/Booking.js';
+import Seva from '../models/Seva.js';
+import { generateBookingId, generateQrToken } from '../utils/booking-id.js';
+import { generateQrCode } from '../utils/qr.js';
+import { createBookingPaymentOrder } from './payment.service.js';
 
 interface CreateBookingInput {
   sevaId: string;

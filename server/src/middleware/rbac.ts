@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from 'express';
-import { UserRole } from '../types';
+import { UserRole } from '../types/index.js';
 
 /**
  * Permission definitions for each role

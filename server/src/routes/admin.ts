@@ -1,24 +1,24 @@
 import { Router, Request, Response } from 'express';
 import bcrypt from 'bcryptjs';
-import { authenticate, requireAdmin } from '../middleware/auth';
-import { sendSuccess, sendError, sendPaginated } from '../utils/response';
+import { authenticate, requireAdmin } from '../middleware/auth.js';
+import { sendSuccess, sendError, sendPaginated } from '../utils/response.js';
 
-import User from '../models/User';
-import Seva from '../models/Seva';
-import SevaSlot from '../models/SevaSlot';
-import Booking from '../models/Booking';
-import Payment from '../models/Payment';
-import Donation from '../models/Donation';
-import DonationCategory from '../models/DonationCategory';
-import Festival from '../models/Festival';
-import Announcement from '../models/Announcement';
-import Schedule from '../models/Schedule';
-import GalleryAlbum from '../models/GalleryAlbum';
-import GalleryImage from '../models/GalleryImage';
-import FAQ from '../models/FAQ';
-import ContactMessage from '../models/ContactMessage';
-import TempleSettings from '../models/TempleSettings';
-import AuditLog from '../models/AuditLog';
+import User from '../models/User.js';
+import Seva from '../models/Seva.js';
+import SevaSlot from '../models/SevaSlot.js';
+import Booking from '../models/Booking.js';
+import Payment from '../models/Payment.js';
+import Donation from '../models/Donation.js';
+import DonationCategory from '../models/DonationCategory.js';
+import Festival from '../models/Festival.js';
+import Announcement from '../models/Announcement.js';
+import Schedule from '../models/Schedule.js';
+import GalleryAlbum from '../models/GalleryAlbum.js';
+import GalleryImage from '../models/GalleryImage.js';
+import FAQ from '../models/FAQ.js';
+import ContactMessage from '../models/ContactMessage.js';
+import TempleSettings from '../models/TempleSettings.js';
+import AuditLog from '../models/AuditLog.js';
 
 const router = Router();
 

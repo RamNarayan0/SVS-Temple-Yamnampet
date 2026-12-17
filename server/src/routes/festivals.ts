@@ -1,6 +1,6 @@
 import { Router, Request, Response } from 'express';
-import Festival from '../models/Festival';
-import { sendSuccess, sendError, sendPaginated } from '../utils/response';
+import Festival from '../models/Festival.js';
+import { sendSuccess, sendError, sendPaginated } from '../utils/response.js';
 
 const router = Router();
 

@@ -1,6 +1,6 @@
 import { Router, Request, Response } from 'express';
-import Schedule from '../models/Schedule';
-import { sendSuccess, sendError } from '../utils/response';
+import Schedule from '../models/Schedule.js';
+import { sendSuccess, sendError } from '../utils/response.js';
 
 const router = Router();
 

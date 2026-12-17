@@ -1,17 +1,17 @@
 import bcrypt from 'bcryptjs';
-import User from './models/User';
-import Seva from './models/Seva';
-import SevaSlot from './models/SevaSlot';
-import Schedule from './models/Schedule';
-import DonationCategory from './models/DonationCategory';
-import Festival from './models/Festival';
-import Announcement from './models/Announcement';
-import FAQ from './models/FAQ';
-import GalleryAlbum from './models/GalleryAlbum';
-import GalleryImage from './models/GalleryImage';
-import GalleryVideo from './models/GalleryVideo';
-import AudioTrack from './models/AudioTrack';
-import TempleSettings from './models/TempleSettings';
+import User from './models/User.js';
+import Seva from './models/Seva.js';
+import SevaSlot from './models/SevaSlot.js';
+import Schedule from './models/Schedule.js';
+import DonationCategory from './models/DonationCategory.js';
+import Festival from './models/Festival.js';
+import Announcement from './models/Announcement.js';
+import FAQ from './models/FAQ.js';
+import GalleryAlbum from './models/GalleryAlbum.js';
+import GalleryImage from './models/GalleryImage.js';
+import GalleryVideo from './models/GalleryVideo.js';
+import AudioTrack from './models/AudioTrack.js';
+import TempleSettings from './models/TempleSettings.js';
 
 export async function seedDatabase(force: boolean = false): Promise<void> {
   try {
