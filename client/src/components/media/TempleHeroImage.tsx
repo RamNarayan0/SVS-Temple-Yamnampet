@@ -25,6 +25,7 @@ export default function TempleHeroImage({
           fallbackSrc={fallbackSrc}
           context="hero"
           alt={alt}
+          loading="eager"
           className="w-full h-full object-cover object-center scale-105 transition-transform duration-1000 motion-reduce:scale-100 filter brightness-105 contrast-105 saturate-115"
           showPendingBadge={false}
         />
