@@ -1,0 +1,16 @@
+{
+  "name": "Sri Ranganatha Swamy Temple",
+  "short_name": "Ranganatha Temple",
+  "description": "Official Devotional Portal of Sri Ranganatha Swamy Temple",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFDF9",
+  "theme_color": "#6B1D2F",
+  "icons": [
+    {
+      "src": "/vite.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}

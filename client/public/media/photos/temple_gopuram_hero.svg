@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="100%" height="100%">
+  <defs>
+    <!-- Deep Sacred Midnight / Sandalwood Sky Gradient -->
+    <linearGradient id="heroSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0F0505" />
+      <stop offset="35%" stop-color="#2A0808" />
+      <stop offset="70%" stop-color="#4A1208" />
+      <stop offset="100%" stop-color="#1A0606" />
+    </linearGradient>
+
+    <!-- Warm Divine Solar Dawn Aura behind Gopuram -->
+    <radialGradient id="gopuramAura" cx="50%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#FDE047" stop-opacity="0.45" />
+      <stop offset="30%" stop-color="#F59E0B" stop-opacity="0.3" />
+      <stop offset="60%" stop-color="#D97706" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Golden Highlight Glow for Kalasams -->
+    <radialGradient id="goldGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFBEB" />
+      <stop offset="50%" stop-color="#FBBF24" />
+      <stop offset="100%" stop-color="#D97706" />
+    </radialGradient>
+
+    <!-- Traditional Temple Architectural Silhouette Fill -->
+    <linearGradient id="gopuramStone" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FBBF24" />
+      <stop offset="20%" stop-color="#D97706" />
+      <stop offset="50%" stop-color="#92400E" />
+      <stop offset="80%" stop-color="#78350F" />
+      <stop offset="100%" stop-color="#451A03" />
+    </linearGradient>
+
+    <filter id="templeShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Sky & Atmospheric Gradients -->
+  <rect width="1920" height="1080" fill="url(#heroSky)" />
+  <rect width="1920" height="1080" fill="url(#gopuramAura)" />
+
+  <!-- Stars / Sacred Sparkles in Night Sky -->
+  <g fill="#FEF08A" opacity="0.6">
+    <circle cx="240" cy="120" r="1.5" />
+    <circle cx="380" cy="85" r="2" />
+    <circle cx="560" cy="160" r="1.2" />
+    <circle cx="820" cy="95" r="1.8" />
+    <circle cx="1100" cy="110" r="1.5" />
+    <circle cx="1380" cy="75" r="2.2" />
+    <circle cx="1560" cy="145" r="1.4" />
+    <circle cx="1720" cy="90" r="1.8" />
+  </g>
+
+  <!-- Sacred Radial Light Beams from Sanctum Center -->
+  <g opacity="0.12" stroke="#FDE047" stroke-width="2">
+    <line x1="960" y1="420" x2="100" y2="0" />
+    <line x1="960" y1="420" x2="350" y2="0" />
+    <line x1="960" y1="420" x2="600" y2="0" />
+    <line x1="960" y1="420" x2="850" y2="0" />
+    <line x1="960" y1="420" x2="1070" y2="0" />
+    <line x1="960" y1="420" x2="1320" y2="0" />
+    <line x1="960" y1="420" x2="1570" y2="0" />
+    <line x1="960" y1="420" x2="1820" y2="0" />
+  </g>
+
+  <!-- Magnificent Raja Gopuram Structure (Centered) -->
+  <g transform="translate(960, 220)" filter="url(#templeShadow)">
+    <!-- 1. Golden Kalasams (Finials) on Pinnacle -->
+    <g transform="translate(0, -140)">
+      <circle cx="-60" cy="0" r="12" fill="url(#goldGlow)" />
+      <circle cx="-30" cy="-5" r="14" fill="url(#goldGlow)" />
+      <circle cx="0" cy="-10" r="18" fill="url(#goldGlow)" />
+      <circle cx="30" cy="-5" r="14" fill="url(#goldGlow)" />
+      <circle cx="60" cy="0" r="12" fill="url(#goldGlow)" />
+      
+      <!-- Kalasam Spikes -->
+      <polygon points="-60,-18 -57,-32 -63,-32" fill="#FEF08A" />
+      <polygon points="-30,-25 -27,-40 -33,-40" fill="#FEF08A" />
+      <polygon points="0,-32 4,-52 -4,-52" fill="#FEF08A" />
+      <polygon points="30,-25 33,-40 27,-40" fill="#FEF08A" />
+      <polygon points="60,-18 63,-32 57,-32" fill="#FEF08A" />
+    </g>
+
+    <!-- 2. Gopuram Tier 1 (Apex Crest) -->
+    <path d="M-55 -125 L-75 -85 L75 -85 L55 -125 Z" fill="url(#gopuramStone)" stroke="#FDE047" stroke-width="2" stroke-opacity="0.7" />
+    <rect x="-40" y="-80" width="80" height="4" fill="#FEF08A" opacity="0.8" />
+
+    <!-- 3. Gopuram Tier 2 -->
+    <path d="M-85 -80 L-115 -35 L115 -35 L85 -80 Z" fill="url(#gopuramStone)" stroke="#FDE047" stroke-width="2" stroke-opacity="0.7" />
+    <rect x="-70" y="-30" width="140" height="5" fill="#FEF08A" opacity="0.8" />
+
+    <!-- 4. Gopuram Tier 3 -->
+    <path d="M-125 -30 L-165 25 L165 25 L125 -30 Z" fill="url(#gopuramStone)" stroke="#FDE047" stroke-width="2" stroke-opacity="0.7" />
+    <rect x="-110" y="30" width="220" height="5" fill="#FEF08A" opacity="0.8" />
+
+    <!-- 5. Gopuram Tier 4 -->
+    <path d="M-175 35 L-225 100 L225 100 L175 35 Z" fill="url(#gopuramStone)" stroke="#FDE047" stroke-width="2.5" stroke-opacity="0.8" />
+    <rect x="-160" y="105" width="320" height="6" fill="#FEF08A" opacity="0.8" />
+
+    <!-- 6. Gopuram Tier 5 -->
+    <path d="M-235 110 L-295 185 L295 185 L235 110 Z" fill="url(#gopuramStone)" stroke="#FDE047" stroke-width="2.5" stroke-opacity="0.8" />
+    <rect x="-215" y="190" width="430" height="6" fill="#FEF08A" opacity="0.8" />
+
+    <!-- 7. Gopuram Tier 6 -->
+    <path d="M-305 195 L-375 280 L375 280 L305 195 Z" fill="url(#gopuramStone)" stroke="#FDE047" stroke-width="3" stroke-opacity="0.8" />
+    <rect x="-280" y="285" width="560" height="7" fill="#FEF08A" opacity="0.8" />
+
+    <!-- 8. Gopuram Tier 7 (Grand Base Tier) -->
+    <path d="M-385 290 L-465 390 L465 390 L385 290 Z" fill="url(#gopuramStone)" stroke="#FDE047" stroke-width="3" stroke-opacity="0.9" />
+    <rect x="-350" y="395" width="700" height="8" fill="#FEF08A" opacity="0.9" />
+
+    <!-- 9. Base Stone Prakaaram & Main Sanctum Gateway Arch -->
+    <path d="M-480 400 L-480 650 L480 650 L480 400 Z" fill="#2D0B0B" stroke="#D97706" stroke-width="3" />
+
+    <!-- Gateway Pillars -->
+    <rect x="-420" y="420" width="40" height="230" fill="#5A1212" stroke="#FDE047" stroke-width="2" />
+    <rect x="380" y="420" width="40" height="230" fill="#5A1212" stroke="#FDE047" stroke-width="2" />
+    <rect x="-160" y="440" width="30" height="210" fill="#78350F" stroke="#FDE047" stroke-width="2" />
+    <rect x="130" y="440" width="30" height="210" fill="#78350F" stroke="#FDE047" stroke-width="2" />
+
+    <!-- Main Sanctum Arch (Glow From Inside) -->
+    <path d="M-110 650 L-110 510 C-110 440 110 440 110 510 L110 650 Z" fill="#FDE047" fill-opacity="0.9" filter="url(#templeShadow)" />
+    <!-- Inner Sanctum Darkness & Murti Aura -->
+    <path d="M-90 650 L-90 530 C-90 470 90 470 90 530 L90 650 Z" fill="#1C0505" />
+    
+    <!-- Divine Inner Deepam Flame in Sanctum -->
+    <circle cx="0" cy="560" r="28" fill="#FEF08A" opacity="0.8" />
+    <path d="M0 520 C-10 545 -15 560 0 575 C15 560 10 545 0 520 Z" fill="#EA580C" />
+    <circle cx="0" cy="555" r="8" fill="#FFFFFF" />
+  </g>
+
+  <!-- Side Mandapams & Prakaaram Walls -->
+  <g fill="#1A0505" stroke="#78350F" stroke-width="2">
+    <!-- Left Prakaaram -->
+    <rect x="0" y="700" width="480" height="380" />
+    <rect x="60" y="660" width="18" height="300" fill="#3B0B0B" stroke="#B45309" />
+    <rect x="160" y="660" width="18" height="300" fill="#3B0B0B" stroke="#B45309" />
+    <rect x="260" y="660" width="18" height="300" fill="#3B0B0B" stroke="#B45309" />
+    <rect x="360" y="660" width="18" height="300" fill="#3B0B0B" stroke="#B45309" />
+
+    <!-- Right Prakaaram -->
+    <rect x="1440" y="700" width="480" height="380" />
+    <rect x="1540" y="660" width="18" height="300" fill="#3B0B0B" stroke="#B45309" />
+    <rect x="1640" y="660" width="18" height="300" fill="#3B0B0B" stroke="#B45309" />
+    <rect x="1740" y="660" width="18" height="300" fill="#3B0B0B" stroke="#B45309" />
+    <rect x="1840" y="660" width="18" height="300" fill="#3B0B0B" stroke="#B45309" />
+  </g>
+
+  <!-- Bottom Deeparadhana Glow across Ground -->
+  <rect x="0" y="880" width="1920" height="200" fill="url(#heroSky)" opacity="0.9" />
+</svg>

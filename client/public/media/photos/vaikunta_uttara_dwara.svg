@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="100%" height="100%">
+  <defs>
+    <!-- Bright Radiant Temple Background Gradient -->
+    <linearGradient id="bg_vaikunta_uttara_dwara" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#EEF2FF" />
+      <stop offset="50%" stop-color="#C7D2FE" />
+      <stop offset="100%" stop-color="#4F46E5" />
+    </linearGradient>
+
+    <!-- Warm Golden Radial Aura -->
+    <radialGradient id="glow_bg_vaikunta_uttara_dwara" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.85" />
+      <stop offset="45%" stop-color="#FEF08A" stop-opacity="0.5" />
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.1" />
+    </radialGradient>
+
+    <filter id="shadow_bg_vaikunta_uttara_dwara" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+
+  <!-- Bright Colorful Backgrounds -->
+  <rect width="1200" height="675" fill="url(#bg_vaikunta_uttara_dwara)" />
+  <rect width="1200" height="675" fill="url(#glow_bg_vaikunta_uttara_dwara)" />
+
+  <!-- Traditional Ornamental Golden Border Frame -->
+  <rect x="24" y="24" width="1152" height="627" rx="20" fill="none" stroke="#3730A3" stroke-width="4" />
+  <rect x="34" y="34" width="1132" height="607" rx="14" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.8" stroke-dasharray="10 8" />
+
+  <!-- Corner Flourish Badges -->
+  <circle cx="50" cy="50" r="12" fill="#3730A3" />
+  <circle cx="50" cy="50" r="6" fill="#FEF08A" />
+  <circle cx="1150" cy="50" r="12" fill="#3730A3" />
+  <circle cx="1150" cy="50" r="6" fill="#FEF08A" />
+  <circle cx="50" cy="625" r="12" fill="#3730A3" />
+  <circle cx="50" cy="625" r="6" fill="#FEF08A" />
+  <circle cx="1150" cy="625" r="12" fill="#3730A3" />
+  <circle cx="1150" cy="625" r="6" fill="#FEF08A" />
+
+  <!-- Center Artwork Motif -->
+  <g filter="url(#shadow_bg_vaikunta_uttara_dwara)">
+    
+      <g transform="translate(600, 235)">
+        <!-- Floral Mandapam Glow -->
+        <circle cx="0" cy="10" r="120" fill="#FEF3C7" fill-opacity="0.7" />
+        <!-- Carved Mandapam Pillars -->
+        <rect x="-130" y="-45" width="22" height="165" rx="5" fill="#78350F" stroke="#FEF08A" stroke-width="2" />
+        <rect x="108" y="-45" width="22" height="165" rx="5" fill="#78350F" stroke="#FEF08A" stroke-width="2" />
+        <!-- Golden Arch Top -->
+        <path d="M-155 -45 C-75 -105 75 -105 155 -45 L140 -30 C70 -85 -70 -85 -140 -30 Z" fill="#92400E" stroke="#FEF08A" stroke-width="3" />
+        <!-- Vibrant Floral Garlands & Toranam -->
+        <path d="M-130 -20 Q-65 20 0 -20 Q65 20 130 -20" stroke="#E11D48" stroke-width="12" fill="none" stroke-linecap="round" />
+        <path d="M-130 -5 Q-65 35 0 -5 Q65 35 130 -5" stroke="#F59E0B" stroke-width="8" fill="none" stroke-linecap="round" />
+        <!-- Hanging Brass Bells & Lamps -->
+        <circle cx="-65" cy="18" r="12" fill="#FEF08A" stroke="#B45309" stroke-width="2" />
+        <circle cx="0" cy="-22" r="16" fill="#FEF08A" stroke="#B45309" stroke-width="2" />
+        <circle cx="65" cy="18" r="12" fill="#FEF08A" stroke="#B45309" stroke-width="2" />
+      </g>
+    
+  </g>
+
+  <!-- Typography & Badges -->
+  <g filter="url(#shadow_bg_vaikunta_uttara_dwara)">
+    <!-- Category Pill -->
+    <g transform="translate(60, 65)">
+      <rect width="240" height="38" rx="19" fill="#78350F" stroke="#FEF08A" stroke-width="2" />
+      <text x="120" y="25" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="bold" fill="#FEF08A" text-anchor="middle" letter-spacing="1.5">
+        ✦ FESTIVALS
+      </text>
+    </g>
+
+    <!-- Official Watermark -->
+    <g transform="translate(860, 65)">
+      <rect width="280" height="38" rx="19" fill="#1C1917" stroke="#F59E0B" stroke-width="1.5" />
+      <text x="140" y="24" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="bold" fill="#FDE68A" text-anchor="middle">
+        📸 @sriranganadhaswamytemple
+      </text>
+    </g>
+
+    <!-- Bottom Caption Card -->
+    <g transform="translate(60, 485)">
+      <rect width="1080" height="135" rx="18" fill="#1C1917" fill-opacity="0.92" stroke="#F59E0B" stroke-width="2" />
+      
+      <!-- English Title -->
+      <text x="40" y="42" font-family="serif, 'Playfair Display', Georgia, sans-serif" font-size="28" font-weight="bold" fill="#FEF08A">
+        Vaikunta Ekadasi Uttara Dwara Darshanam
+      </text>
+      
+      <!-- Telugu Caption -->
+      <text x="40" y="78" font-family="'Noto Sans Telugu', 'Gautami', sans-serif" font-size="21" font-weight="bold" fill="#FDE68A">
+        వైకుంఠ ఏకాదశి ఉత్తర ద్వార దర్శనం
+      </text>
+      
+      <!-- Subtitle Description -->
+      <text x="40" y="112" font-family="system-ui, -apple-system, sans-serif" font-size="16" fill="#E7E5E4">
+        Heavenly Gateway Darshan &amp; Festival Lights
+      </text>
+    </g>
+  </g>
+</svg>

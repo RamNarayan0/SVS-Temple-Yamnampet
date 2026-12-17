@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="100%" height="100%">
+  <defs>
+    <!-- Bright Radiant Temple Background Gradient -->
+    <linearGradient id="bg_tulasi_archana" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F0FDF4" />
+      <stop offset="50%" stop-color="#BBF7D0" />
+      <stop offset="100%" stop-color="#16A34A" />
+    </linearGradient>
+
+    <!-- Warm Golden Radial Aura -->
+    <radialGradient id="glow_bg_tulasi_archana" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.85" />
+      <stop offset="45%" stop-color="#FEF08A" stop-opacity="0.5" />
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.1" />
+    </radialGradient>
+
+    <filter id="shadow_bg_tulasi_archana" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+
+  <!-- Bright Colorful Backgrounds -->
+  <rect width="1200" height="675" fill="url(#bg_tulasi_archana)" />
+  <rect width="1200" height="675" fill="url(#glow_bg_tulasi_archana)" />
+
+  <!-- Traditional Ornamental Golden Border Frame -->
+  <rect x="24" y="24" width="1152" height="627" rx="20" fill="none" stroke="#15803D" stroke-width="4" />
+  <rect x="34" y="34" width="1132" height="607" rx="14" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.8" stroke-dasharray="10 8" />
+
+  <!-- Corner Flourish Badges -->
+  <circle cx="50" cy="50" r="12" fill="#15803D" />
+  <circle cx="50" cy="50" r="6" fill="#FEF08A" />
+  <circle cx="1150" cy="50" r="12" fill="#15803D" />
+  <circle cx="1150" cy="50" r="6" fill="#FEF08A" />
+  <circle cx="50" cy="625" r="12" fill="#15803D" />
+  <circle cx="50" cy="625" r="6" fill="#FEF08A" />
+  <circle cx="1150" cy="625" r="12" fill="#15803D" />
+  <circle cx="1150" cy="625" r="6" fill="#FEF08A" />
+
+  <!-- Center Artwork Motif -->
+  <g filter="url(#shadow_bg_tulasi_archana)">
+    
+      <g transform="translate(600, 245)">
+        <circle cx="0" cy="20" r="120" fill="#FEF08A" fill-opacity="0.6" />
+        <!-- Brass Thali -->
+        <ellipse cx="0" cy="65" rx="150" ry="42" fill="#78350F" stroke="#FEF08A" stroke-width="3" />
+        <ellipse cx="0" cy="58" rx="138" ry="34" fill="#B45309" />
+        <ellipse cx="0" cy="52" rx="120" ry="28" fill="#FBBF24" />
+        <!-- Fresh Green Tulasi Leaves -->
+        <path d="M0 -55 C-35 -90 -60 -40 0 20 C60 -40 35 -90 0 -55 Z" fill="#14532D" />
+        <path d="M-40 -10 C-85 -30 -75 30 -12 35 C60 45 25 -10 -40 -10 Z" fill="#15803D" />
+        <path d="M40 -10 C85 -30 75 30 12 35 C-60 45 -25 -10 40 -10 Z" fill="#16A34A" />
+        <!-- Fresh Red Lotus & Marigold Flowers -->
+        <circle cx="-50" cy="48" r="20" fill="#E11D48" />
+        <circle cx="50" cy="48" r="20" fill="#E11D48" />
+        <circle cx="0" cy="52" r="24" fill="#EA580C" />
+        <circle cx="0" cy="52" r="12" fill="#FEF08A" />
+      </g>
+    
+  </g>
+
+  <!-- Typography & Badges -->
+  <g filter="url(#shadow_bg_tulasi_archana)">
+    <!-- Category Pill -->
+    <g transform="translate(60, 65)">
+      <rect width="240" height="38" rx="19" fill="#78350F" stroke="#FEF08A" stroke-width="2" />
+      <text x="120" y="25" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="bold" fill="#FEF08A" text-anchor="middle" letter-spacing="1.5">
+        ✦ ARCHANA
+      </text>
+    </g>
+
+    <!-- Official Watermark -->
+    <g transform="translate(860, 65)">
+      <rect width="280" height="38" rx="19" fill="#1C1917" stroke="#F59E0B" stroke-width="1.5" />
+      <text x="140" y="24" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="bold" fill="#FDE68A" text-anchor="middle">
+        📸 @sriranganadhaswamytemple
+      </text>
+    </g>
+
+    <!-- Bottom Caption Card -->
+    <g transform="translate(60, 485)">
+      <rect width="1080" height="135" rx="18" fill="#1C1917" fill-opacity="0.92" stroke="#F59E0B" stroke-width="2" />
+      
+      <!-- English Title -->
+      <text x="40" y="42" font-family="serif, 'Playfair Display', Georgia, sans-serif" font-size="28" font-weight="bold" fill="#FEF08A">
+        Sacred Tulasi &amp; Sahasranama Archana
+      </text>
+      
+      <!-- Telugu Caption -->
+      <text x="40" y="78" font-family="'Noto Sans Telugu', 'Gautami', sans-serif" font-size="21" font-weight="bold" fill="#FDE68A">
+        తులసి &amp; సహస్రనామ అర్చన పూజ
+      </text>
+      
+      <!-- Subtitle Description -->
+      <text x="40" y="112" font-family="system-ui, -apple-system, sans-serif" font-size="16" fill="#E7E5E4">
+        Fresh Sacred Basil &amp; 1008 Divine Name Offerings
+      </text>
+    </g>
+  </g>
+</svg>
