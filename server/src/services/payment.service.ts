@@ -84,6 +84,7 @@ export async function createBookingPaymentOrder(bookingId: string, userId?: stri
 
   return {
     keyId: config.razorpay.keyId,
+    isTestMode: !config.razorpay.isConfigured,
     orderId: razorpayOrderId,
     amount: amountPaise,
     currency: 'INR',
@@ -146,6 +147,7 @@ export async function createDonationPaymentOrder(donationId: string, userId?: st
 
   return {
     keyId: config.razorpay.keyId,
+    isTestMode: !config.razorpay.isConfigured,
     orderId: razorpayOrderId,
     amount: amountPaise,
     currency: 'INR',

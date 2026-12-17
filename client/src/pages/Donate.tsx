@@ -79,6 +79,28 @@ export default function Donate() {
 
       const paymentOrder = orderRes.data.data;
 
+      if (
+        paymentOrder.isTestMode ||
+        !paymentOrder.keyId ||
+        paymentOrder.keyId === 'rzp_test_placeholder_key'
+      ) {
+        setVerificationPending('Test mode active: generating official e-Hundi donation receipt...');
+        const verifyRes = await api.post('/payments/razorpay/donation-verify', {
+          razorpay_order_id: paymentOrder.orderId,
+          razorpay_payment_id: `pay_don_test_${Date.now()}`,
+          razorpay_signature: `sig_don_test_${Date.now()}`,
+        });
+        if (verifyRes.data.success) {
+          setConfirmation(verifyRes.data.data);
+          setStep('confirm');
+        } else {
+          setError('Donation test verification failed. Please try again.');
+        }
+        setLoading(false);
+        setVerificationPending('');
+        return;
+      }
+
       // 3. Open Razorpay Checkout
       await openRazorpayCheckout({
         key: paymentOrder.keyId,

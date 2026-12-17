@@ -223,9 +223,55 @@ router.get('/:id/slots', async (req: Request, res: Response) => {
     }
 
     const sevaId = (seva as any)._id;
-    const slots = await SevaSlot.find({ sevaId, date: date as string })
+    let slots = await SevaSlot.find({ sevaId, date: date as string })
       .sort({ startTime: 1 })
       .lean();
+
+    // Auto-create default slot on demand for valid today/future dates matching availableDays
+    const dateStr = String(date);
+    const parsedDate = new Date(`${dateStr}T00:00:00`);
+    const todayStart = new Date();
+    todayStart.setHours(0, 0, 0, 0);
+    if (
+      slots.length === 0 &&
+      /^\d{4}-\d{2}-\d{2}$/.test(dateStr) &&
+      !isNaN(parsedDate.getTime()) &&
+      parsedDate >= todayStart
+    ) {
+      const dayOfWeek = parsedDate.getDay();
+      const allowedDays: number[] = Array.isArray((seva as any).availableDays)
+        ? (seva as any).availableDays
+        : [0, 1, 2, 3, 4, 5, 6];
+      if (allowedDays.includes(dayOfWeek)) {
+        const durationMin = (seva as any).duration || 45;
+        let startHours = 8;
+        let startMins = 0;
+        const repMatch = String((seva as any).reportingTime || '').match(/(\d{1,2}):(\d{2})\s*(AM|PM)?/i);
+        if (repMatch) {
+          startHours = parseInt(repMatch[1], 10);
+          startMins = parseInt(repMatch[2], 10);
+          const mer = (repMatch[3] || '').toUpperCase();
+          if (mer === 'PM' && startHours < 12) startHours += 12;
+          if (mer === 'AM' && startHours === 12) startHours = 0;
+        }
+        const totalEndMins = startHours * 60 + startMins + durationMin;
+        const endHours = Math.floor(totalEndMins / 60) % 24;
+        const endMins = totalEndMins % 60;
+        const startTime = `${String(startHours).padStart(2, '0')}:${String(startMins).padStart(2, '0')}`;
+        const endTime = `${String(endHours).padStart(2, '0')}:${String(endMins).padStart(2, '0')}`;
+        const createdSlot = await SevaSlot.create({
+          sevaId,
+          date: dateStr,
+          startTime,
+          endTime,
+          capacity: (seva as any).capacity || 30,
+          bookedCount: 0,
+          heldCount: 0,
+          status: 'AVAILABLE',
+        });
+        slots = [createdSlot.toObject() as any];
+      }
+    }
 
     const formattedSlots = slots.map((s: any) => ({
       id: s._id.toString(),

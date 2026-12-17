@@ -43,10 +43,12 @@ async function startServer() {
   const app = express();
   app.set('trust proxy', 1);
 
-  // Security
+  // Security (COOP same-origin-allow-popups + strict-origin-when-cross-origin required for Google OAuth popups & GIS)
   app.use(
     helmet({
       crossOriginResourcePolicy: { policy: 'cross-origin' },
+      crossOriginOpenerPolicy: { policy: 'same-origin-allow-popups' },
+      referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
       contentSecurityPolicy: false,
     })
   );

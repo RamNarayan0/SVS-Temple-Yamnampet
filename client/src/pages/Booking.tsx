@@ -103,8 +103,34 @@ export default function Booking() {
         return;
       }
 
-      // Case B: Paid Seva (Razorpay Checkout)
+      // Case B: Paid Seva (Test mode when Razorpay keys are unset, or Live Razorpay Checkout)
       const { paymentOrder, bookingId } = bookingData;
+
+      if (
+        paymentOrder.isTestMode ||
+        !paymentOrder.keyId ||
+        paymentOrder.keyId === 'rzp_test_placeholder_key'
+      ) {
+        setPaymentPendingMessage('Test mode active: confirming seva reservation and generating digital QR pass...');
+        const verifyRes = await api.post('/payments/razorpay/verify', {
+          razorpay_order_id: paymentOrder.orderId,
+          razorpay_payment_id: `pay_test_${Date.now()}`,
+          razorpay_signature: `sig_test_${Date.now()}`,
+          bookingId,
+        });
+        if (verifyRes.data.success) {
+          setConfirmation({
+            ...verifyRes.data.data,
+            instructions: selectedSeva.instructions || 'Please arrive 15 minutes before the scheduled time.',
+          });
+          setStep(6);
+        } else {
+          setError('Test booking verification failed. Please try again.');
+        }
+        setSubmitting(false);
+        setPaymentPendingMessage('');
+        return;
+      }
 
       try {
         await openRazorpayCheckout({

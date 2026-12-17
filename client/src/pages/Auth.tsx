@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate, useSearchParams, Link } from 'react-router-dom';
-import { useGoogleLogin } from '@react-oauth/google';
+import { GoogleLogin, useGoogleLogin } from '@react-oauth/google';
 import { useAuth } from '../hooks/useAuth';
 import { BrassDeepam, SacredLotus, TempleBell } from '../components/ui/TempleMotifs';
 
@@ -175,11 +175,44 @@ export default function Auth() {
 
           {/* Google Official Sign-In Section */}
           <div className="space-y-3 mb-6">
+            <div className="flex justify-center">
+              <GoogleLogin
+                onSuccess={async (credentialResponse) => {
+                  if (!credentialResponse.credential) {
+                    setError('No Google credential returned.');
+                    return;
+                  }
+                  try {
+                    setError('');
+                    setSuccessMsg('');
+                    setGoogleLoading(true);
+                    setGoogleStatusText('Verifying Google credential...');
+                    const userData = await loginWithGoogle({ credential: credentialResponse.credential });
+                    setSuccessMsg(`Welcome, ${userData.name || 'Devotee'}! Signing you in...`);
+                    setTimeout(() => navigate(redirectUrl), 400);
+                  } catch (err: any) {
+                    setError(err.response?.data?.error?.message || err.message || 'Google authentication failed');
+                  } finally {
+                    setGoogleLoading(false);
+                    setGoogleStatusText('');
+                  }
+                }}
+                onError={() => {
+                  setError('Google Sign-In could not complete. Please verify popup/cookies or use Email Sign-In below.');
+                }}
+                theme="filled_blue"
+                size="large"
+                text="continue_with"
+                shape="pill"
+                width="340"
+              />
+            </div>
+
             <button
               type="button"
               onClick={handleGoogleSignInClick}
               disabled={googleLoading || loading}
-              className="w-full py-3.5 px-4 bg-white hover:bg-stone-50 text-stone-800 font-semibold text-sm rounded-xl border border-amber-300/80 shadow-md flex items-center justify-center gap-3 transition duration-200 active:scale-[0.99] disabled:opacity-60 cursor-pointer"
+              className="w-full py-3 px-4 bg-white hover:bg-stone-50 text-stone-800 font-semibold text-sm rounded-xl border border-amber-300/80 shadow-md flex items-center justify-center gap-3 transition duration-200 active:scale-[0.99] disabled:opacity-60 cursor-pointer"
             >
               {/* Official Google G Logo */}
               <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24">

@@ -9,7 +9,13 @@ export function formatDate(dateStr: string): string {
 }
 
 export function formatTime(time: string): string {
-  const [h, m] = time.split(':').map(Number);
+  if (!time) return '';
+  if (/am|pm/i.test(time)) return time;
+  const parts = time.split(':');
+  if (parts.length < 2) return time;
+  const h = Number(parts[0]);
+  const m = Number(parts[1]);
+  if (Number.isNaN(h) || Number.isNaN(m)) return time;
   const ampm = h >= 12 ? 'PM' : 'AM';
   const hour = h % 12 || 12;
   return `${hour}:${String(m).padStart(2, '0')} ${ampm}`;
