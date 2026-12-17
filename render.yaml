@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: svs-temple-yamnampet
+    env: node
+    plan: free
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: node server/dist/index.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: MONGODB_URI
+        sync: false
+      - key: VITE_GOOGLE_CLIENT_ID
+        value: 444972467685-ivhcn6qa6esbjbggk84vesokmc5pmffm.apps.googleusercontent.com
+      - key: GOOGLE_CLIENT_ID
+        value: 444972467685-ivhcn6qa6esbjbggk84vesokmc5pmffm.apps.googleusercontent.com

@@ -3,6 +3,7 @@ import cors from 'cors';
 import helmet from 'helmet';
 import morgan from 'morgan';
 import compression from 'compression';
+import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { config } from './config/env';
@@ -40,16 +41,32 @@ async function startServer() {
   await seedDatabase();
 
   const app = express();
+  app.set('trust proxy', 1);
 
   // Security
   app.use(
     helmet({
       crossOriginResourcePolicy: { policy: 'cross-origin' },
+      contentSecurityPolicy: false,
     })
+  );
+  const allowedOrigins = new Set(
+    [
+      config.frontend.url,
+      process.env.RENDER_EXTERNAL_URL,
+      'http://localhost:5174',
+      'http://localhost:5173',
+    ].filter(Boolean) as string[]
   );
   app.use(
     cors({
-      origin: config.frontend.url,
+      origin: (origin, callback) => {
+        if (!origin || allowedOrigins.has(origin)) {
+          callback(null, true);
+        } else {
+          callback(null, false);
+        }
+      },
       credentials: true,
       methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
       allowedHeaders: ['Content-Type', 'Authorization', 'x-razorpay-signature'],
@@ -99,32 +116,47 @@ async function startServer() {
   app.use('/health', healthRoutes);
   app.use('/api/health', healthRoutes);
 
-  // Root endpoint with friendly API info
-  app.get('/', (_req, res) => {
-    res.status(200).json({
-      success: true,
-      data: {
-        name: 'Sri Ranganatha Swamy Temple Portal API',
-        kshetram: 'Uttara Srivilliputhur - Yamnampet & Edulabad',
-        status: 'online',
-        version: '1.0.0',
-        frontendUrl: config.frontend.url,
-        endpoints: {
-          health: '/api/health',
-          sevas: '/api/sevas',
-          schedule: '/api/schedule',
-          festivals: '/api/festivals',
-          announcements: '/api/announcements',
-          gallery: '/api/gallery',
-          faqs: '/api/faqs',
-          contact: '/api/contact',
-          donations: '/api/donations',
-          auth: '/api/auth',
-          bookings: '/api/bookings',
-        },
-      },
+  // Serve compiled Vite frontend in production/unified cloud builds when client/dist exists
+  const clientDistDir = path.resolve(__dirname, '../../client/dist');
+  const hasClientDist = fs.existsSync(path.join(clientDistDir, 'index.html'));
+
+  if (hasClientDist && config.isProduction()) {
+    app.use(express.static(clientDistDir));
+    app.get('*', (req, res, next) => {
+      if (req.path.startsWith('/api') || req.path.startsWith('/uploads') || req.path === '/health') {
+        next();
+        return;
+      }
+      res.sendFile(path.join(clientDistDir, 'index.html'));
     });
-  });
+  } else {
+    // Root endpoint with friendly API info in dev/API-only mode
+    app.get('/', (_req, res) => {
+      res.status(200).json({
+        success: true,
+        data: {
+          name: 'Sri Ranganatha Swamy Temple Portal API',
+          kshetram: 'Uttara Srivilliputhur - Yamnampet & Edulabad',
+          status: 'online',
+          version: '1.0.0',
+          frontendUrl: config.frontend.url,
+          endpoints: {
+            health: '/api/health',
+            sevas: '/api/sevas',
+            schedule: '/api/schedule',
+            festivals: '/api/festivals',
+            announcements: '/api/announcements',
+            gallery: '/api/gallery',
+            faqs: '/api/faqs',
+            contact: '/api/contact',
+            donations: '/api/donations',
+            auth: '/api/auth',
+            bookings: '/api/bookings',
+          },
+        },
+      });
+    });
+  }
 
   // Background worker for expiring payment holds (runs every 60s)
   setInterval(async () => {
